@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enhanced HTML5 Content Assignment</title>
+  <meta name="description" content="A multi-section HTML5 page showcasing lists, tables, media, and a fully validated form." />
+  <style>
+    :root { --maxw: 880px; --pad: 1rem; }
+    html { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: inherit; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; margin: 0; color: #111; }
+    header, main, footer { width: min(100%, var(--maxw)); margin: 0 auto; padding: var(--pad); }
+    header { padding-top: 1.25rem; }
+    h1, h2, h3 { line-height: 1.25; }
+    nav a { margin-right: .75rem; }
+    .card { background: #fafafa; border: 1px solid #e7e7e7; border-radius: 12px; padding: 1rem; }
+    section + section { margin-top: 2rem; }
+
+    /* Table styling */
+    table { width: 100%; border-collapse: collapse; }
+    caption { text-align: left; font-weight: 600; margin-bottom: .5rem; }
+    thead th { background: #f2f2f2; }
+    th, td { border: 1px solid #ddd; padding: .5rem .625rem; text-align: left; }
+    th { font-weight: 600; }
+
+    /* Media */
+    figure { margin: 0 0 1.5rem 0; }
+    figure img, video { max-width: 100%; height: auto; display: block; border-radius: 10px; }
+    figcaption { font-size: .9rem; color: #555; margin-top: .5rem; }
+
+    /* Form */
+    form { display: grid; gap: 1rem; }
+    fieldset { border: 1px solid #ddd; border-radius: 12px; padding: 1rem; }
+    legend { font-weight: 600; padding: 0 .5rem; }
+    .field { display: grid; gap: .375rem; margin-bottom: .75rem; }
+    label { font-weight: 600; }
+    input, select, textarea { padding: .6rem .7rem; border: 1px solid #ccc; border-radius: 10px; font: inherit; }
+    input:required:invalid, textarea:required:invalid, select:required:invalid { border-color: #c62828; }
+    .help { font-size: .9rem; color: #555; }
+    .actions { display: flex; gap: .75rem; }
+    button { appearance: none; border: 0; border-radius: 999px; padding: .7rem 1.1rem; font-weight: 600; cursor: pointer; }
+    button[type=submit] { background: #111; color: #fff; }
+    button[type=reset] { background: #eaeaea; }
+
+    /* Skip link for accessibility */
+    .skip-link { position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip-link:focus { position: static; width: auto; height: auto; padding: .5rem; background: #111; color: #fff; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <h1>Enhanced HTML5 Content &amp; Mastering Forms</h1>
+    <p class="card">This page demonstrates structured content (lists, tables, media) followed by a complete HTML5 form using native validation—no JavaScript.</p>
+    <nav aria-label="Page sections">
+      <a href="#content">Content Showcase</a>
+      <a href="#form">HTML5 Form</a>
+      <a href="#footer">Footer</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="content" aria-labelledby="content-title">
+      <h2 id="content-title">Content Showcase</h2>
+
+      <!-- Lists -->
+      <article id="lists" class="card" aria-labelledby="lists-title">
+        <h3 id="lists-title">Lists</h3>
+
+        <h4>Unordered List: Website Features</h4>
+        <ul>
+          <li>Responsive design</li>
+          <li>Accessibility-friendly layout</li>
+          <li>Fast loading performance</li>
+          <li>Clean, semantic HTML5 code</li>
+        </ul>
+
+        <h4>Ordered List: Steps to Complete a Form</h4>
+        <ol>
+          <li>Fill in your personal details</li>
+          <li>Provide your contact information</li>
+          <li>Choose your preferences</li>
+          <li>Click the submit button</li>
+        </ol>
+
+        <h4>Definition List: Key HTML5 Elements</h4>
+        <dl>
+          <dt>&lt;header&gt;</dt>
+          <dd>Represents introductory content or navigation links.</dd>
+          <dt>&lt;section&gt;</dt>
+          <dd>Groups related content together, typically with a heading.</dd>
+          <dt>&lt;footer&gt;</dt>
+          <dd>Represents footer information for its nearest sectioning content.</dd>
+        </dl>
+      </article>
+
+      <!-- Table -->
+      <article id="table" class="card" aria-labelledby="table-title">
+        <h3 id="table-title">Data Table</h3>
+        <table>
+          <caption>Sample Course Schedule</caption>
+          <thead>
+            <tr>
+              <th scope="col">Course</th>
+              <th scope="col">Day</th>
+              <th scope="col">Time</th>
+              <th scope="col">Instructor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Web Development Basics</td>
+              <td>Monday</td>
+              <td>10:00 - 12:00</td>
+              <td>Mr. Chakin</td>
+            </tr>
+            <tr>
+              <td>HTML5 &amp; CSS3</td>
+              <td>Wednesday</td>
+              <td>14:00 - 16:00</td>
+              <td>Ms. Chakin</td>
+            </tr>
+            <tr>
+              <td>Responsive Design</td>
+              <td>Friday</td>
+              <td>09:00 - 11:00</td>
+              <td>Dr. Otieno</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- Media -->
+      <article id="media" class="card" aria-labelledby="media-title">
+        <h3 id="media-title">Media</h3>
+
+        <figure>
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=640&q=80" alt="Acoustic guitar close-up" />
+          <figcaption>Country music inspiration: Acoustic guitar.</figcaption>
+        </figure>
+
+        <figure>
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/4zAThXFOy2c" title="YouTube video player - Country Music" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <figcaption>Country music video from YouTube.</figcaption>
+        </figure>
+
+        <figure>
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/pQN-pnXPaVg" title="YouTube video player - Tech Talk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <figcaption>Tech-related video: Web Development Talk.</figcaption>
+        </figure>
+
+      </article>
+    </section>
+
+    <section id="form" aria-labelledby="form-title">
+      <h2 id="form-title">HTML5 Form</h2>
+      <form action="#" method="post">
+
+        <!-- Personal Information -->
+        <fieldset>
+          <legend>Personal Information</legend>
+          <div class="field">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="fname" placeholder="Denovine" required minlength="2" />
+          </div>
+          <div class="field">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lname" placeholder="Ngome" required minlength="2" />
+          </div>
+          <div class="field">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required />
+          </div>
+        </fieldset>
+
+        <!-- Contact Information -->
+        <fieldset>
+          <legend>Contact Information</legend>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="0712 345 678" pattern="^[0-9]{10,12}$" required />
+            <small class="help">Enter 10–12 digits only, no spaces.</small>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country" name="country" required>
+              <option value="" disabled selected>Select your country</option>
+              <option value="ke">Kenya</option>
+              <option value="ug">Uganda</option>
+              <option value="tz">Tanzania</option>
+              <option value="rw">Rwanda</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <!-- Preferences -->
+        <fieldset>
+          <legend>Preferences</legend>
+          <div class="field">
+            <label>Preferred Contact Method</label>
+            <label><input type="radio" name="contact_method" value="email" required /> Email</label>
+            <label><input type="radio" name="contact_method" value="phone" /> Phone</label>
+          </div>
+          <div class="field">
+            <label for="interests">Areas of Interest</label>
+            <select id="interests" name="interests" multiple required>
+              <option value="web">Web Development</option>
+              <option value="music">Country Music</option>
+              <option value="ai">Artificial Intelligence</option>
+              <option value="cloud">Cloud Computing</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="newsletter">Subscribe to Newsletter</label>
+            <input type="checkbox" id="newsletter" name="newsletter" value="yes" /> Yes, keep me updated!
+          </div>
+        </fieldset>
+
+        <!-- Additional Info -->
+        <fieldset>
+          <legend>Additional Information</legend>
+          <div class="field">
+            <label for="comments">Comments</label>
+            <textarea id="comments" name="comments" rows="4" placeholder="Your message..." minlength="5"></textarea>
+          </div>
+          <div class="field">
+            <label for="refcode">Referral Code</label>
+            <input type="text" id="refcode" name="refcode" value="HTML5-ASSIGNMENT" readonly />
+          </div>
+        </fieldset>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button type="submit">Submit</button>
+          <button type="reset">Reset</button>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <p>© <time datetime="2024">2024</time> HTML5 Demo. Built for the “Enhancing HTML5 Content &amp; Mastering Forms” assignment.</p>
+    <!-- Update the year above manually each new year -->
+  </footer>
+</body>
+</html>
+    document.getElementById('year').setAttribute('datetime', String(new Date().getFullYear()));
+  </script>
+</body>
+</html>
